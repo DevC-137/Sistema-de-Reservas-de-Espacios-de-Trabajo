@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('horarios', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->integer('dia_semana');
+            $table->time('hora_apertura');
+            $table->time('hora_cierre');
+            $table->foreignId('espacio_id')->constrained('espacios')->cascadeOnDelete();
         });
     }
 

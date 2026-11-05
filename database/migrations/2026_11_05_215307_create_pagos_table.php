@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('pagos', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->decimal('monto', 10,2);
+            $table->string('metodo');
+            $table->string('estado')->default('pendiente');
+            $table->string('referencia')->nullable();
+            $table->foreignId('reserva_id')->constrained('reservas')->cascadeOnDelete();
         });
     }
 

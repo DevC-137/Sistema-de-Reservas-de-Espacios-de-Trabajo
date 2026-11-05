@@ -6,5 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Servicio extends Model
 {
-    //
+    public $timestamps = false;
+
+    protected $fillable = [
+        'nombre',
+    ];
+
+    public function espacios()
+    {
+        return $this->belongsToMany(Espacio::class);
+    }
 }

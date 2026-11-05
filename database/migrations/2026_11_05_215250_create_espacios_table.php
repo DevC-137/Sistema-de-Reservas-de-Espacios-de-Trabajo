@@ -13,7 +13,15 @@ return new class extends Migration
     {
         Schema::create('espacios', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->string('nombre');
+            $table->text('descripcion');
+            $table->integer('capacidad');
+            $table->decimal('precio_hora', 8,2);
+            $table->decimal('precio_dia', 8,2)->nullable();
+            $table->string('imagen');
+            $table->string('estado');
+            $table->foreignId('ubicacion_id')->constrained('ubicaciones')->cascadeOnDelete();
+            $table->foreignId('tipo_espacio_id')->constrained('tipo_espacios');
         });
     }
 
