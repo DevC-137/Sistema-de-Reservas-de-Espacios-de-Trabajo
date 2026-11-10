@@ -12,7 +12,7 @@ class TipoEspacioController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.tipos-espacio.index');
     }
 
     /**
@@ -20,7 +20,7 @@ class TipoEspacioController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.tipos-espacio.create');
     }
 
     /**
@@ -44,7 +44,7 @@ class TipoEspacioController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view('admin.tipos-espacio.edit');
     }
 
     /**

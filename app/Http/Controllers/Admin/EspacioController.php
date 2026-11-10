@@ -12,7 +12,7 @@ class EspacioController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.espacios.index');
     }
 
     /**
@@ -20,7 +20,7 @@ class EspacioController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.espacios.create');
     }
 
     /**
@@ -44,7 +44,7 @@ class EspacioController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view('admin.espacios.edit');
     }
 
     /**

@@ -12,7 +12,7 @@ class UbicacionController extends Controller
      */
     public function index()
     {
-        //
+        return view('admin.ubicaciones.index');
     }
 
     /**
@@ -20,7 +20,7 @@ class UbicacionController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.ubicaciones.create');
     }
 
     /**
@@ -44,7 +44,7 @@ class UbicacionController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view('admin.ubicaciones.edit');
     }
 
     /**
