@@ -21,7 +21,11 @@
             <div class="flex gap-4">
                 <a href="{{ route('catalogo.index') }}" class="hover:underline">Catálogo</a>
                 <a href="{{ route('reservas.index') }}" class="hover:underline">Mis reservas</a>
-                <a href="{{ route('espacios.index') }}" class="hover:underline">Administración</a>
+                @auth
+                    @if (auth()->user()->esAdministrador())
+                        <a href="{{ route('espacios.index') }}" class="hover:underline">Administración</a>
+                    @endif
+                @endauth
             </div>
         </div>
     </footer>

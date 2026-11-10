@@ -56,6 +56,11 @@ class User extends Authenticatable
             : $initials;
     }
 
+    public function esAdministrador(): bool
+    {
+        return $this->rol === 'administrador';
+    }
+
     public function ubicaciones()
     {
         return $this->hasMany(Ubicacion::class);

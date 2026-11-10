@@ -11,15 +11,20 @@ use App\Http\Controllers\ReservaController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+Route::get('catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
 
 require __DIR__.'/settings.php';
 
-Route::resource('espacios', EspacioController::class);
-Route::resource('ubicaciones', UbicacionController::class);
-Route::resource('tipos-espacio', TipoEspacioController::class);
+Route::middleware(['auth'])->group(function () {
+    Route::get('reservas', [ReservaController::class, 'index'])->name('reservas.index');
+    Route::get('pagos', [PagoController::class, 'index'])->name('pagos.index');
+});
 
-Route::get('catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
-Route::get('reservas', [ReservaController::class, 'index'])->name('reservas.index');
-Route::get('pagos', [PagoController::class, 'index'])->name('pagos.index');
-Route::get('horarios', [HorarioController::class, 'index'])->name('horarios.index');
-Route::get('admin/reservas', [AdminReservaController::class, 'index'])->name('admin.reservas.index');
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::resource('espacios', EspacioController::class);
+    Route::resource('ubicaciones', UbicacionController::class);
+    Route::resource('tipos-espacio', TipoEspacioController::class);
+
+    Route::get('horarios', [HorarioController::class, 'index'])->name('horarios.index');
+    Route::get('admin/reservas', [AdminReservaController::class, 'index'])->name('admin.reservas.index');
+});

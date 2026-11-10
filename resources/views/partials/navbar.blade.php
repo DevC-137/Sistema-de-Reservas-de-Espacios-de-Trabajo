@@ -1,6 +1,6 @@
 <header class="border-b border-line">
     <div class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-6">
-        <a href="{{ route('home') }}" class="text-2xl font-extrabold tracking-tight text-rausch">WorkSpot</a>
+        <a href="{{ route('home') }}" class="text-2xl font-extrabold tracking-tight text-rausch">EspacioYa</a>
 
         <nav class="hidden items-center gap-4 rounded-full border border-line py-2 pl-6 pr-6 text-sm shadow-sm md:flex">
             <a href="{{ route('catalogo.index') }}" class="font-semibold hover:text-rausch {{ request()->routeIs('catalogo.*', 'home') ? 'text-rausch' : '' }}">
@@ -15,11 +15,6 @@
                 Pagos
             </a>
         </nav>
-
-        <div class="flex items-center gap-3 text-sm">
-            <a href="{{ route('espacios.index') }}" class="hidden font-semibold hover:text-rausch sm:block {{ request()->routeIs('admin.*') ? 'text-rausch' : '' }}">
-                Administración
-            </a>
 
             @auth
                 <details class="relative" data-dropdown>
@@ -39,7 +34,9 @@
                         <div class="p-2 text-sm">
                             <a href="{{ route('reservas.index') }}" class="block rounded-lg px-3 py-2 hover:bg-soft">Mis reservas</a>
                             <a href="{{ route('pagos.index') }}" class="block rounded-lg px-3 py-2 hover:bg-soft">Pagos</a>
-                            <a href="{{ route('espacios.index') }}" class="block rounded-lg px-3 py-2 hover:bg-soft">Administración</a>
+                            @if (auth()->user()->esAdministrador())
+                                <a href="{{ route('espacios.index') }}" class="block rounded-lg px-3 py-2 hover:bg-soft">Administración</a>
+                            @endif
                         </div>
 
                         <form method="POST" action="{{ route('logout') }}" class="border-t border-line p-2">
@@ -65,8 +62,12 @@
         <a href="{{ route('pagos.index') }}" class="chip {{ request()->routeIs('pagos.*') ? 'border-ink bg-ink text-surface' : '' }}">
             Pagos
         </a>
-        <a href="{{ route('espacios.index') }}" class="chip {{ request()->routeIs('admin.*') ? 'border-ink bg-ink text-surface' : '' }}">
-            Administración
-        </a>
+        @auth
+            @if (auth()->user()->esAdministrador())
+                <a href="{{ route('espacios.index') }}" class="chip {{ request()->routeIs('admin.*') ? 'border-ink bg-ink text-surface' : '' }}">
+                    Administración
+                </a>
+            @endif
+        @endauth
     </nav>
 </header>
