@@ -14,9 +14,6 @@ return new class extends Migration
         Schema::create('tipo_espacios', function (Blueprint $table) {
             $table->id();
             $table->string('nombre');
-            $table->string('direccion');
-            $table->string('ciudad');
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
         });
     }
 

@@ -1,5 +1,29 @@
-<x-layouts::app.sidebar :title="$title ?? null">
-    <flux:main>
-        {{ $slot }}
-    </flux:main>
-</x-layouts::app.sidebar>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    @include('partials.head')
+</head>
+<body class="font-sans antialiased">
+    @include('partials.navbar')
+
+    <main class="mx-auto max-w-6xl px-6 py-8">
+        @if (session('status'))
+            <div class="mb-6 rounded-lg b-ok px-4 py-3 text-sm">
+                {{ session('status') }}
+            </div>
+        @endif
+
+        @yield('content')
+    </main>
+
+    <footer class="mt-16 border-t border-line">
+        <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-sm text-mute sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex gap-4">
+                <a href="{{ route('catalogo.index') }}" class="hover:underline">Catálogo</a>
+                <a href="{{ route('reservas.index') }}" class="hover:underline">Mis reservas</a>
+                <a href="{{ route('espacios.index') }}" class="hover:underline">Administración</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -8,8 +8,45 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+    --rausch: #ff385c;
+    --ink: #222222;
+    --mute: #717171;
+    --line: #dddddd;
+    --soft: #f7f7f7;
+    --surface: #ffffff;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --ink: #f2f2f2;
+        --mute: #a8a8a8;
+        --line: #3a3a3a;
+        --soft: #262626;
+        --surface: #161616;
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme='dark'] {
+    --ink: #f2f2f2;
+    --mute: #a8a8a8;
+    --line: #3a3a3a;
+    --soft: #262626;
+    --surface: #161616;
+    color-scheme: dark;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Figtree', 'Circular', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    --color-rausch: var(--rausch);
+    --color-ink: var(--ink);
+    --color-mute: var(--mute);
+    --color-line: var(--line);
+    --color-soft: var(--soft);
+    --color-surface: var(--surface);
 
     --color-zinc-50: #fafafa;
     --color-zinc-100: #f5f5f5;
@@ -23,27 +60,115 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
+    --color-accent: var(--rausch);
+    --color-accent-content: var(--rausch);
     --color-accent-foreground: var(--color-white);
 }
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent: var(--rausch);
+        --color-accent-content: var(--rausch);
+        --color-accent-foreground: var(--color-white);
     }
 }
 
 @layer base {
-
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        border-color: var(--line);
+    }
+
+    body {
+        background-color: var(--surface);
+        color: var(--ink);
+    }
+}
+
+@layer components {
+    .btn-main {
+        background: linear-gradient(to right, #e61e4d, #e31c5f, #d70466);
+        color: #ffffff;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        transition: filter 150ms ease, box-shadow 150ms ease;
+    }
+
+    .btn-main:hover {
+        filter: brightness(0.94);
+        box-shadow: 0 8px 20px -12px rgb(0 0 0 / 0.6);
+    }
+
+    .fld {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        padding: 0.75rem 0.9rem;
+        background: var(--surface);
+        color: var(--ink);
+    }
+
+    .fld:focus {
+        outline: 2px solid var(--rausch);
+        outline-offset: 1px;
+        border-color: transparent;
+    }
+
+    .fld::placeholder {
+        color: var(--mute);
+    }
+
+    .chip {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.4rem 0.9rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .chip:hover {
+        border-color: var(--ink);
+    }
+
+    .b-ok {
+        background: #d9f2e3;
+        color: #0b5d33;
+    }
+
+    .b-wait {
+        background: #ffefd0;
+        color: #7a4b00;
+    }
+
+    .b-off {
+        background: #e8e8e8;
+        color: #444444;
+    }
+
+    .ph1 {
+        background: linear-gradient(135deg, #ffd1da, #ff8fa5);
+    }
+
+    .ph2 {
+        background: linear-gradient(135deg, #d6e8ff, #8db9f5);
+    }
+
+    .ph3 {
+        background: linear-gradient(135deg, #ffe9c2, #f5b96b);
+    }
+
+    .ph4 {
+        background: linear-gradient(135deg, #d5f2e3, #7ccba2);
+    }
+
+    .cap {
+        font-size: 0.75rem;
+        color: var(--mute);
+        margin-bottom: 0.75rem;
     }
 }
 
@@ -52,7 +177,7 @@
 }
 
 [data-flux-label] {
-    @apply  !mb-0 !leading-tight;
+    @apply !mb-0 !leading-tight;
 }
 
 input:focus[data-flux-control],
@@ -60,7 +185,3 @@ textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
-
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */
