@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    @include('partials.head')
+    @include('partials.head', ['title' => trim($__env->yieldContent('title')) ?: ($title ?? null)])
 </head>
 <body class="font-sans antialiased">
     @include('partials.navbar')
@@ -14,6 +14,7 @@
         @endif
 
         @yield('content')
+        {{ $slot ?? '' }}
     </main>
 
     <footer class="mt-16 border-t border-line">
