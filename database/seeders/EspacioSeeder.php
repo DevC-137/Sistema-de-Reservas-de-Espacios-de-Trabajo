@@ -1,0 +1,74 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Espacio;
+use App\Models\TipoEspacio;
+use App\Models\Ubicacion;
+use App\Models\User;
+use Illuminate\Database\Seeder;
+
+class EspacioSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $admin = User::where('email', 'admin@correo.com')->firstOrFail();
+
+        $sedeNorte = Ubicacion::updateOrCreate(
+            ['nombre' => 'Sede Norte', 'user_id' => $admin->id],
+            ['direccion' => 'Calle 100 # 15-20', 'ciudad' => 'Bogotá']
+        );
+
+        $sedeCentro = Ubicacion::updateOrCreate(
+            ['nombre' => 'Sede Centro', 'user_id' => $admin->id],
+            ['direccion' => 'Carrera 43 # 10-25', 'ciudad' => 'Medellín']
+        );
+
+        $oficinaPrivada = TipoEspacio::firstOrCreate(['nombre' => 'Oficina privada']);
+        $salaReuniones = TipoEspacio::firstOrCreate(['nombre' => 'Sala de reuniones']);
+        $coworking = TipoEspacio::firstOrCreate(['nombre' => 'Coworking']);
+
+        $espacios = [
+            [
+                'nombre' => 'Oficina privada Norte',
+                'descripcion' => 'Oficina luminosa con escritorio doble y vista a la ciudad.',
+                'capacidad' => 4,
+                'precio_hora' => 50,
+                'precio_dia' => 350,
+                'imagen' => 'espacios/oficina-norte.jpg',
+                'estado' => 'publicado',
+                'ubicacion_id' => $sedeNorte->id,
+                'tipo_espacio_id' => $oficinaPrivada->id,
+            ],
+            [
+                'nombre' => 'Sala de juntas Centro',
+                'descripcion' => 'Sala equipada con pantalla, videollamada y pizarra.',
+                'capacidad' => 10,
+                'precio_hora' => 40,
+                'precio_dia' => 300,
+                'imagen' => 'espacios/sala-juntas.jpg',
+                'estado' => 'publicado',
+                'ubicacion_id' => $sedeCentro->id,
+                'tipo_espacio_id' => $salaReuniones->id,
+            ],
+            [
+                'nombre' => 'Escritorio flexible Chapinero',
+                'descripcion' => 'Puesto de coworking con internet de alta velocidad y café.',
+                'capacidad' => 1,
+                'precio_hora' => 30,
+                'precio_dia' => 250,
+                'imagen' => 'espacios/escritorio-flexible.jpg',
+                'estado' => 'publicado',
+                'ubicacion_id' => $sedeNorte->id,
+                'tipo_espacio_id' => $coworking->id,
+            ],
+        ];
+
+        foreach ($espacios as $espacio) {
+            Espacio::updateOrCreate(['nombre' => $espacio['nombre']], $espacio);
+        }
+    }
+}
