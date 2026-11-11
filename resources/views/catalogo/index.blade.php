@@ -3,6 +3,21 @@
 @section('title', 'Catálogo')
 
 @section('content')
+    <form action="{{ route('catalogo.buscar') }}" method="GET" class="my-6 grid grid-cols-2 gap-3 md:grid-cols-5">
+        <input class="fld" name="ciudad" placeholder="Ciudad" value="{{ request('ciudad') }}">
+        <input class="fld" name="capacidad" type="number" min="1" placeholder="Capacidad" value="{{ request('capacidad') }}">
+        <input class="fld" name="precio" type="number" min="0" placeholder="Precio máximo" value="{{ request('precio') }}">
+        <select class="fld" name="tipo">
+            <option value="">Todos los tipos</option>
+            @foreach ($tipos as $tipo)
+                <option value="{{ $tipo->id }}" @selected(request('tipo') == $tipo->id)>
+                    {{ $tipo->nombre }}
+                </option>
+            @endforeach
+        </select>
+        <button type="submit" class="btn-main py-3">Buscar</button>
+    </form>
+
     <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         @forelse ($espacios as $espacio)
             <div class="group block">
@@ -17,7 +32,9 @@
             </div>
         @empty
             <p class="col-span-full rounded-xl border border-dashed border-line p-10 text-center text-mute">
-                Todavía no hay espacios publicados.
+                {{ request()->routeIs('catalogo.buscar')
+                    ? 'No encontramos espacios con esos filtros.'
+                    : 'Todavía no hay espacios publicados.' }}
             </p>
         @endforelse
     </div>

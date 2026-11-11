@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 Route::get('catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
+Route::get('catalogo/buscar', [CatalogoController::class, 'buscar'])->name('catalogo.buscar');
 
 require __DIR__.'/settings.php';
 
