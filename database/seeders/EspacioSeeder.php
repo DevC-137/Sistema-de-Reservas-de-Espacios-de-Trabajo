@@ -19,12 +19,12 @@ class EspacioSeeder extends Seeder
 
         $sedeNorte = Ubicacion::updateOrCreate(
             ['nombre' => 'Sede Norte', 'user_id' => $admin->id],
-            ['direccion' => 'Calle 100 # 15-20', 'ciudad' => 'Bogotá']
+            ['direccion' => 'Av. Alfredo Mendiola 3698, Los Olivos', 'ciudad' => 'Lima']
         );
 
         $sedeCentro = Ubicacion::updateOrCreate(
             ['nombre' => 'Sede Centro', 'user_id' => $admin->id],
-            ['direccion' => 'Carrera 43 # 10-25', 'ciudad' => 'Medellín']
+            ['direccion' => 'Jr. Dos de Mayo 850', 'ciudad' => 'Huánuco']
         );
 
         $oficinaPrivada = TipoEspacio::firstOrCreate(['nombre' => 'Oficina privada']);

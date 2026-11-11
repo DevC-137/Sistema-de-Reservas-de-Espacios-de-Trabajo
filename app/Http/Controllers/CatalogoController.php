@@ -37,4 +37,13 @@ class CatalogoController extends Controller
             'tipos' => TipoEspacio::orderBy('nombre')->get(),
         ]);
     }
+
+    public function show(Espacio $espacio)
+    {
+        abort_unless($espacio->estado === 'publicado', 404);
+
+        $espacio->load(['ubicacion', 'tipoEspacio']);
+
+        return view('catalogo.show', ['espacio' => $espacio]);
+    }
 }
