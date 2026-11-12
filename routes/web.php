@@ -20,6 +20,7 @@ require __DIR__.'/settings.php';
 Route::middleware(['auth'])->group(function () {
     Route::get('reservas', [ReservaController::class, 'index'])->name('reservas.index');
     Route::get('reservas/crear/{espacio}', [ReservaController::class, 'create'])->name('reservas.create');
+    Route::post('reservas/crear/{espacio}', [ReservaController::class, 'store'])->name('reservas.store');
     Route::get('pagos', [PagoController::class, 'index'])->name('pagos.index');
 });
 
