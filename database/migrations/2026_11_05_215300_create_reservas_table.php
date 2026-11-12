@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->dateTime('inicio');
             $table->dateTime('fin');
-            $table->decimal('total', 10,2);
+            $table->decimal('total', 10, 2);
             $table->string('estado')->default('pendiente');
             $table->dateTime('vence_en')->nullable();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();

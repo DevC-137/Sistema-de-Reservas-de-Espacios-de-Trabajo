@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('nombre');
             $table->text('descripcion');
             $table->integer('capacidad');
-            $table->decimal('precio_hora', 8,2);
-            $table->decimal('precio_dia', 8,2)->nullable();
+            $table->decimal('precio_hora', 8, 2);
+            $table->decimal('precio_dia', 8, 2)->nullable();
             $table->string('imagen');
             $table->string('estado');
             $table->foreignId('ubicacion_id')->constrained('ubicaciones')->cascadeOnDelete();

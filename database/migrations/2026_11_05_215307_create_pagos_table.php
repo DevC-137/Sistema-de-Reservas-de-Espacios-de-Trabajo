@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('pagos', function (Blueprint $table) {
             $table->id();
-            $table->decimal('monto', 10,2);
+            $table->decimal('monto', 10, 2);
             $table->string('metodo');
             $table->string('estado')->default('pendiente');
             $table->string('referencia')->nullable();
