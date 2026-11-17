@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\TipoEspacio;
 use Illuminate\Http\Request;
 
 class TipoEspacioController extends Controller
@@ -12,7 +13,9 @@ class TipoEspacioController extends Controller
      */
     public function index()
     {
-        return view('admin.tipos-espacio.index');
+        $tipos = TipoEspacio::orderBy('nombre')->get();
+
+        return view('admin.tipos-espacio.index', ['tipos' => $tipos]);
     }
 
     /**
@@ -28,7 +31,13 @@ class TipoEspacioController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $datos = $request->validate([
+            'nombre' => 'required|max:255',
+        ]);
+
+        TipoEspacio::create($datos);
+
+        return redirect()->route('tipos-espacio.index')->with('status', 'Tipo de espacio creado.');
     }
 
     /**

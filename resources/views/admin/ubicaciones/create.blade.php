@@ -9,7 +9,7 @@
 
         @if ($errors->any())
             <div class="mb-4 rounded-lg b-wait p-3 text-sm">
-                {{ $errors->first() }}
+                Revisa los campos del formulario.
             </div>
         @endif
 
