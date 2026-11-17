@@ -49,7 +49,9 @@ class EspacioController extends Controller
             'estado' => 'required|in:borrador,publicado',
         ]);
 
-        $datos['imagen'] = $request->imagen ?: 'espacios/sin-imagen.jpg';
+        $datos['imagen'] = $request->imagen
+            ? $request->imagen->store('espacios', 'public')
+            : 'espacios/sin-imagen.jpg';
 
         Espacio::create($datos);
 

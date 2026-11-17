@@ -14,7 +14,7 @@
             </div>
         @endif
 
-        <form action="{{ route('espacios.store') }}" method="POST" class="mt-5 space-y-4">
+        <form action="{{ route('espacios.store') }}" method="POST" enctype="multipart/form-data" class="mt-5 space-y-4">
             @csrf
 
             <div class="grid gap-4 sm:grid-cols-2">
@@ -70,7 +70,16 @@
 
             <div>
                 <label for="imagen" class="text-sm font-semibold">Imagen</label>
-                <input type="text" id="imagen" name="imagen" value="{{ old('imagen', 'espacios/sin-imagen.jpg') }}" class="fld mt-1">
+
+                <label for="imagen"
+                    class="mt-1 flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-line px-4 py-3 text-sm hover:bg-soft">
+                    <span class="rounded-md bg-soft px-3 py-1.5 text-xs font-semibold">Elegir archivo</span>
+                    <span id="imagen-nombre" class="text-mute">Ningún archivo seleccionado</span>
+                </label>
+
+                <input type="file" id="imagen" name="imagen" accept="image/*" class="hidden">
+
+                <img id="preview" alt="Vista previa" class="mt-3 hidden h-36 w-full rounded-lg border border-line object-cover">
             </div>
 
             <div>
@@ -87,4 +96,19 @@
             </div>
         </form>
     </div>
+
+    <script>
+        const imagen = document.getElementById('imagen');
+
+        imagen.onchange = () => {
+            const nombre = document.getElementById('imagen-nombre');
+            const preview = document.getElementById('preview');
+
+            if (imagen.files[0]) {
+                nombre.textContent = imagen.files[0].name;
+                preview.src = URL.createObjectURL(imagen.files[0]);
+                preview.classList.remove('hidden');
+            }
+        };
+    </script>
 @endsection
