@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Ubicacion;
 use Illuminate\Http\Request;
 
 class UbicacionController extends Controller
@@ -12,7 +13,9 @@ class UbicacionController extends Controller
      */
     public function index()
     {
-        return view('admin.ubicaciones.index');
+        $ubicaciones = Ubicacion::orderBy('nombre')->get();
+
+        return view('admin.ubicaciones.index', ['ubicaciones' => $ubicaciones]);
     }
 
     /**
@@ -28,7 +31,17 @@ class UbicacionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $datos = $request->validate([
+            'nombre' => 'required|max:255',
+            'direccion' => 'required|max:255',
+            'ciudad' => 'required|max:255',
+        ]);
+
+        $datos['user_id'] = auth()->id();
+
+        Ubicacion::create($datos);
+
+        return redirect()->route('ubicaciones.index')->with('status', 'Ubicación creada.');
     }
 
     /**

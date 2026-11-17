@@ -13,4 +13,30 @@
         <a href="{{ route('ubicaciones.create') }}" class="btn-main px-5 py-3 text-sm">+ Nueva ubicación</a>
     </div>
 
+    <div class="overflow-x-auto rounded-xl border border-line">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-soft">
+                <tr>
+                    <th class="p-3">Nombre</th>
+                    <th class="p-3">Dirección</th>
+                    <th class="p-3">Ciudad</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($ubicaciones as $ubicacion)
+                    <tr class="border-t border-line">
+                        <td class="p-3 font-semibold">{{ $ubicacion->nombre }}</td>
+                        <td class="p-3">{{ $ubicacion->direccion }}</td>
+                        <td class="p-3">{{ $ubicacion->ciudad }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="3" class="p-10 text-center text-mute">
+                            Todavía no hay ubicaciones. Crea la primera.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 @endsection

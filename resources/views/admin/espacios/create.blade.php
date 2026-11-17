@@ -45,7 +45,7 @@
 
             <div>
                 <label for="nombre" class="text-sm font-semibold">Nombre</label>
-                <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" class="fld mt-1" placeholder="Oficina privada Norte">
+                <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" class="fld mt-1" placeholder="Oficina privada Huánuco">
             </div>
 
             <div>

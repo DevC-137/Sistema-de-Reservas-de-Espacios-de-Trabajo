@@ -1,33 +1,39 @@
 @extends('layouts.app')
 
-@section('title', 'Nueva ubicacione')
+@section('title', 'Nueva ubicación')
 
 @section('content')
     @include('partials.admin-nav')
-    <div>
-        <h1>Nueva ubicación</h1>
+    <div class="mx-auto max-w-2xl">
+        <h1 class="mb-6 text-2xl font-semibold md:text-3xl">Nueva ubicación</h1>
 
-        <form action="#" method="POST">
+        @if ($errors->any())
+            <div class="mb-4 rounded-lg b-wait p-3 text-sm">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <form action="{{ route('ubicaciones.store') }}" method="POST" class="space-y-4 rounded-xl border border-line p-6">
             @csrf
 
             <div>
-                <label for="nombre">Nombre</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Sede Norte">
+                <label for="nombre" class="text-sm font-semibold">Nombre</label>
+                <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" class="fld mt-1" placeholder="Sede Huánuco Centro">
             </div>
 
             <div>
-                <label for="direccion">Dirección</label>
-                <input type="text" id="direccion" name="direccion" placeholder="Calle 100 # 15-20">
+                <label for="direccion" class="text-sm font-semibold">Dirección</label>
+                <input type="text" id="direccion" name="direccion" value="{{ old('direccion') }}" class="fld mt-1" placeholder="Jr. General Prado 456">
             </div>
 
             <div>
-                <label for="ciudad">Ciudad</label>
-                <input type="text" id="ciudad" name="ciudad" placeholder="Bogotá">
+                <label for="ciudad" class="text-sm font-semibold">Ciudad</label>
+                <input type="text" id="ciudad" name="ciudad" value="{{ old('ciudad') }}" class="fld mt-1" placeholder="Huánuco">
             </div>
 
-            <div>
-                <button type="submit">Guardar</button>
-                <a href="{{ route('ubicaciones.index') }}">Cancelar</a>
+            <div class="flex gap-3 pt-2">
+                <button type="submit" class="btn-main px-8 py-3">Guardar</button>
+                <a href="{{ route('ubicaciones.index') }}" class="rounded-lg border border-line px-8 py-3 font-semibold hover:bg-soft">Cancelar</a>
             </div>
         </form>
     </div>
