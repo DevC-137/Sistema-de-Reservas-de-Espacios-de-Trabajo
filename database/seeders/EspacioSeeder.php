@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Espacio;
+use App\Models\Servicio;
 use App\Models\TipoEspacio;
 use App\Models\Ubicacion;
 use App\Models\User;
@@ -68,7 +69,8 @@ class EspacioSeeder extends Seeder
         ];
 
         foreach ($espacios as $espacio) {
-            Espacio::updateOrCreate(['nombre' => $espacio['nombre']], $espacio);
+            $modelo = Espacio::updateOrCreate(['nombre' => $espacio['nombre']], $espacio);
+            $modelo->servicios()->sync(Servicio::pluck('id'));
         }
     }
 }

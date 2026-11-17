@@ -5,12 +5,53 @@
 @section('content')
     @include('partials.admin-nav')
 
-    <div>
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-            <h1>Mis espacios</h1>
-            <p>Espacios que administras y publicas.</p>
+            <h1 class="text-2xl font-semibold md:text-3xl">Mis espacios</h1>
+            <p class="text-mute">Espacios que administras y publicas.</p>
         </div>
-        <a href="{{ route('espacios.create') }}">+ Nuevo espacio</a>
+        <a href="{{ route('espacios.create') }}" class="btn-main px-4 py-2">+ Nuevo espacio</a>
     </div>
 
+    <div class="overflow-x-auto rounded-xl border border-line">
+        <table class="w-full text-left text-sm">
+            <thead class="bg-soft">
+                <tr>
+                    <th class="p-3">Espacio</th>
+                    <th class="p-3">Ubicación</th>
+                    <th class="p-3">Tipo</th>
+                    <th class="p-3">Capacidad</th>
+                    <th class="p-3">Precios</th>
+                    <th class="p-3">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($espacios as $espacio)
+                    <tr class="border-t border-line">
+                        <td class="p-3 font-semibold">{{ $espacio->nombre }}</td>
+                        <td class="p-3">{{ $espacio->ubicacion->nombre }} &middot; {{ $espacio->ubicacion->ciudad }}</td>
+                        <td class="p-3">{{ $espacio->tipoEspacio->nombre }}</td>
+                        <td class="p-3">{{ $espacio->capacidad }}</td>
+                        <td class="p-3">
+                            S/{{ number_format($espacio->precio_hora, 0, ',', '.') }} / hora
+                            @if ($espacio->precio_dia)
+                                <br>S/{{ number_format($espacio->precio_dia, 0, ',', '.') }} / día
+                            @endif
+                        </td>
+                        <td class="p-3">
+                            <span class="chip {{ $espacio->estado === 'publicado' ? 'border-ink bg-ink text-surface' : '' }}">
+                                {{ ucfirst($espacio->estado) }}
+                            </span>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="p-10 text-center text-mute">
+                            Todavía no hay espacios. Crea el primero.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 @endsection

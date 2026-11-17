@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Espacio;
+use App\Models\TipoEspacio;
+use App\Models\Ubicacion;
 use Illuminate\Http\Request;
 
 class EspacioController extends Controller
@@ -12,7 +15,11 @@ class EspacioController extends Controller
      */
     public function index()
     {
-        return view('admin.espacios.index');
+        $espacios = Espacio::with(['ubicacion', 'tipoEspacio'])
+            ->orderBy('nombre')
+            ->get();
+
+        return view('admin.espacios.index', ['espacios' => $espacios]);
     }
 
     /**
@@ -20,7 +27,10 @@ class EspacioController extends Controller
      */
     public function create()
     {
-        return view('admin.espacios.create');
+        return view('admin.espacios.create', [
+            'ubicaciones' => Ubicacion::orderBy('nombre')->get(),
+            'tipos' => TipoEspacio::orderBy('nombre')->get(),
+        ]);
     }
 
     /**
@@ -28,7 +38,22 @@ class EspacioController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $datos = $request->validate([
+            'ubicacion_id' => 'required|exists:ubicaciones,id',
+            'tipo_espacio_id' => 'required|exists:tipo_espacios,id',
+            'nombre' => 'required|max:255',
+            'descripcion' => 'required',
+            'capacidad' => 'required|integer|min:1',
+            'precio_hora' => 'required|numeric|min:0',
+            'precio_dia' => 'nullable|numeric|min:0',
+            'estado' => 'required|in:borrador,publicado',
+        ]);
+
+        $datos['imagen'] = $request->imagen ?: 'espacios/sin-imagen.jpg';
+
+        Espacio::create($datos);
+
+        return redirect()->route('espacios.index')->with('status', 'Espacio creado.');
     }
 
     /**
