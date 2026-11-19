@@ -60,7 +60,14 @@
 
         <h3 class="mb-4 text-xl font-semibold">Horario de apertura</h3>
         <div class="grid max-w-md grid-cols-2 gap-2 text-sm">
-
+            @foreach ($horarios as $horario)
+                <span>{{ $horario['dia'] }}</span>
+                @if ($horario['apertura'])
+                    <span class="font-semibold">{{ $horario['apertura'] }} a {{ $horario['cierre'] }}</span>
+                @else
+                    <span class="text-mute">Cerrado</span>
+                @endif
+            @endforeach
         </div>
     </div>
 @endsection

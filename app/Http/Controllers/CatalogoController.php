@@ -42,8 +42,24 @@ class CatalogoController extends Controller
     {
         abort_unless($espacio->estado === 'publicado', 404);
 
-        $espacio->load(['ubicacion', 'tipoEspacio']);
+        $espacio->load(['ubicacion', 'tipoEspacio', 'horarios']);
 
-        return view('catalogo.show', ['espacio' => $espacio]);
+        $dias = [1 => 'Lunes', 2 => 'Martes', 3 => 'Miércoles', 4 => 'Jueves', 5 => 'Viernes', 6 => 'Sábado', 7 => 'Domingo'];
+        $horarios = [];
+
+        foreach ($dias as $numero => $dia) {
+            $horario = $espacio->horarios->firstWhere('dia_semana', $numero);
+
+            $horarios[] = [
+                'dia' => $dia,
+                'apertura' => $horario ? substr($horario->hora_apertura, 0, 5) : null,
+                'cierre' => $horario ? substr($horario->hora_cierre, 0, 5) : null,
+            ];
+        }
+
+        return view('catalogo.show', [
+            'espacio' => $espacio,
+            'horarios' => $horarios,
+        ]);
     }
 }
