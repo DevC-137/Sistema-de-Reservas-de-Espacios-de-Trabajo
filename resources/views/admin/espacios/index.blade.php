@@ -23,6 +23,7 @@
                     <th class="p-3">Capacidad</th>
                     <th class="p-3">Precios</th>
                     <th class="p-3">Estado</th>
+                    <th class="p-3">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -43,10 +44,20 @@
                                 {{ ucfirst($espacio->estado) }}
                             </span>
                         </td>
+                        <td class="p-3">
+                            <div class="flex items-center gap-2">
+                                <a href="{{ route('espacios.edit', $espacio) }}" class="chip">Editar</a>
+                                <form action="{{ route('espacios.destroy', $espacio) }}" method="POST" onsubmit="return confirm('¿Eliminar este espacio?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="chip text-rausch">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="p-10 text-center text-mute">
+                        <td colspan="7" class="p-10 text-center text-mute">
                             Todavía no hay espacios. Crea el primero.
                         </td>
                     </tr>

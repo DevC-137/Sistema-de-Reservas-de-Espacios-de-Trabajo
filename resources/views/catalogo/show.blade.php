@@ -14,9 +14,13 @@
     </p>
 
     <div class="mt-5 grid gap-6 md:grid-cols-12">
-        <div class="grid h-64 place-items-center rounded-xl border border-line bg-soft text-sm text-mute md:col-span-6 md:h-96">
-            Sin imagen
-        </div>
+        @if ($espacio->imagen_url)
+            <img src="{{ $espacio->imagen_url }}" alt="{{ $espacio->nombre }}" class="h-64 w-full rounded-xl object-cover md:col-span-6 md:h-96">
+        @else
+            <div class="grid h-64 place-items-center rounded-xl border border-line bg-soft text-sm text-mute md:col-span-6 md:h-96">
+                Sin imagen
+            </div>
+        @endif
 
         <aside class="h-fit rounded-xl border border-line p-6 shadow-lg md:col-span-5 md:col-start-8">
             <p class="text-xl">

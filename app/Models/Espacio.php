@@ -44,4 +44,11 @@ class Espacio extends Model
     {
         return $this->belongsToMany(Servicio::class, 'espacio_servicio');
     }
+
+    public function getImagenUrlAttribute()
+    {
+        return file_exists(storage_path('app/public/'.$this->imagen))
+            ? asset('storage/'.$this->imagen)
+            : null;
+    }
 }

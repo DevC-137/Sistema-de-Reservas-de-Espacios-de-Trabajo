@@ -5,19 +5,13 @@
 @section('content')
     @include('partials.admin-nav')
 
-    <div class="mx-auto max-w-2xl rounded-xl border border-line p-8 shadow-sm">
-        <h1 class="text-2xl font-semibold">Nuevo espacio</h1>
+    <div class="mx-auto max-w-3xl">
+        <h1 class="mb-6 text-2xl font-semibold md:text-3xl">Nuevo espacio</h1>
 
-        @if ($errors->any())
-            <div class="mt-5 rounded-lg b-wait p-3 text-sm">
-                Revisa los campos del formulario.
-            </div>
-        @endif
-
-        <form action="{{ route('espacios.store') }}" method="POST" enctype="multipart/form-data" class="mt-5 space-y-4">
+        <form action="{{ route('espacios.store') }}" method="POST" enctype="multipart/form-data" class="space-y-8">
             @csrf
 
-            <div class="grid gap-4 sm:grid-cols-2">
+            <div class="grid gap-4 md:grid-cols-2">
                 <div>
                     <label for="ubicacion_id" class="text-sm font-semibold">Ubicación</label>
                     <select id="ubicacion_id" name="ubicacion_id" class="fld mt-1">
@@ -41,23 +35,24 @@
                         @endforeach
                     </select>
                 </div>
-            </div>
 
-            <div>
-                <label for="nombre" class="text-sm font-semibold">Nombre</label>
-                <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" class="fld mt-1" placeholder="Oficina privada Huánuco">
-            </div>
+                <div>
+                    <label for="nombre" class="text-sm font-semibold">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" value="{{ old('nombre') }}" class="fld mt-1" placeholder="Oficina privada Huánuco">
+                </div>
 
-            <div>
-                <label for="descripcion" class="text-sm font-semibold">Descripción</label>
-                <textarea id="descripcion" name="descripcion" rows="3" class="fld mt-1" placeholder="Describe el espacio...">{{ old('descripcion') }}</textarea>
-            </div>
-
-            <div class="grid gap-4 sm:grid-cols-3">
                 <div>
                     <label for="capacidad" class="text-sm font-semibold">Capacidad</label>
                     <input type="number" id="capacidad" name="capacidad" min="1" value="{{ old('capacidad') }}" class="fld mt-1" placeholder="4">
                 </div>
+
+                <div class="md:col-span-2">
+                    <label for="descripcion" class="text-sm font-semibold">Descripción</label>
+                    <textarea id="descripcion" name="descripcion" rows="3" class="fld mt-1" placeholder="Describe el espacio...">{{ old('descripcion') }}</textarea>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
                 <div>
                     <label for="precio_hora" class="text-sm font-semibold">Precio por hora</label>
                     <input type="number" id="precio_hora" name="precio_hora" min="0" step="0.01" value="{{ old('precio_hora') }}" class="fld mt-1" placeholder="50">
@@ -69,20 +64,52 @@
             </div>
 
             <div>
-                <label for="imagen" class="text-sm font-semibold">Imagen</label>
-
-                <label for="imagen"
-                    class="mt-1 flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-line px-4 py-3 text-sm hover:bg-soft">
-                    <span class="rounded-md bg-soft px-3 py-1.5 text-xs font-semibold">Elegir archivo</span>
-                    <span id="imagen-nombre" class="text-mute">Ningún archivo seleccionado</span>
-                </label>
-
-                <input type="file" id="imagen" name="imagen" accept="image/*" class="hidden">
-
-                <img id="preview" alt="Vista previa" class="mt-3 hidden h-36 w-full rounded-lg border border-line object-cover">
+                <p class="mb-2 text-sm font-semibold">Servicios</p>
+                <div class="flex flex-wrap gap-2">
+                    @foreach ($servicios as $servicio)
+                        <label>
+                            <input type="checkbox" name="servicios[]" value="{{ $servicio->id }}" class="peer sr-only">
+                            <span class="chip inline-block cursor-pointer peer-checked:border-ink peer-checked:bg-ink peer-checked:text-surface">
+                                {{ $servicio->nombre }}
+                            </span>
+                        </label>
+                    @endforeach
+                </div>
             </div>
 
             <div>
+                <p class="mb-2 text-sm font-semibold">Horario de apertura</p>
+                <div class="overflow-x-auto rounded-lg border border-line">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-soft text-mute">
+                            <tr>
+                                <th class="p-3">Día</th>
+                                <th class="p-3">Apertura</th>
+                                <th class="p-3">Cierre</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($dias as $dia)
+                                <tr class="border-t border-line">
+                                    <td class="p-3">{{ $dia }}</td>
+                                    <td class="p-3"><input type="time" name="apertura[{{ $loop->iteration }}]" class="fld py-2"></td>
+                                    <td class="p-3"><input type="time" name="cierre[{{ $loop->iteration }}]" class="fld py-2"></td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <p class="mb-2 text-sm font-semibold">Imagen</p>
+                <label class="block cursor-pointer rounded-xl border-2 border-dashed border-line p-10 text-center text-mute hover:bg-soft">
+                    <input type="file" name="imagen" accept="image/*" class="sr-only">
+                    Arrastra una foto o elige un archivo
+                </label>
+            </div>
+
+            <div class="md:w-1/2">
                 <label for="estado" class="text-sm font-semibold">Estado</label>
                 <select id="estado" name="estado" class="fld mt-1">
                     <option value="borrador" @selected(old('estado') === 'borrador')>Borrador</option>
@@ -90,25 +117,10 @@
                 </select>
             </div>
 
-            <div class="flex items-center gap-4">
-                <button type="submit" class="btn-main px-6 py-3">Guardar espacio</button>
-                <a href="{{ route('espacios.index') }}" class="text-sm font-semibold underline">Cancelar</a>
+            <div class="flex gap-3">
+                <button type="submit" class="btn-main px-8 py-3">Guardar espacio</button>
+                <a href="{{ route('espacios.index') }}" class="rounded-lg border border-line px-8 py-3 font-semibold hover:bg-soft">Cancelar</a>
             </div>
         </form>
     </div>
-
-    <script>
-        const imagen = document.getElementById('imagen');
-
-        imagen.onchange = () => {
-            const nombre = document.getElementById('imagen-nombre');
-            const preview = document.getElementById('preview');
-
-            if (imagen.files[0]) {
-                nombre.textContent = imagen.files[0].name;
-                preview.src = URL.createObjectURL(imagen.files[0]);
-                preview.classList.remove('hidden');
-            }
-        };
-    </script>
 @endsection
