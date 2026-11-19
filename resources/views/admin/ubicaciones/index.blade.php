@@ -20,6 +20,7 @@
                     <th class="p-3">Nombre</th>
                     <th class="p-3">Dirección</th>
                     <th class="p-3">Ciudad</th>
+                    <th class="p-3">Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,10 +29,20 @@
                         <td class="p-3 font-semibold">{{ $ubicacion->nombre }}</td>
                         <td class="p-3">{{ $ubicacion->direccion }}</td>
                         <td class="p-3">{{ $ubicacion->ciudad }}</td>
+                        <td class="p-3">
+                            <div class="flex items-center gap-2">
+                                <a href="{{ route('ubicaciones.edit', $ubicacion) }}" class="chip">Editar</a>
+                                <form action="{{ route('ubicaciones.destroy', $ubicacion) }}" method="POST" onsubmit="return confirm('¿Eliminar esta ubicación?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="chip text-rausch">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="3" class="p-10 text-center text-mute">
+                        <td colspan="4" class="p-10 text-center text-mute">
                             Todavía no hay ubicaciones. Crea la primera.
                         </td>
                     </tr>

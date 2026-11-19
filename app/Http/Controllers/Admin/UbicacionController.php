@@ -57,7 +57,9 @@ class UbicacionController extends Controller
      */
     public function edit(string $id)
     {
-        return view('admin.ubicaciones.edit');
+        $ubicacion = Ubicacion::findOrFail($id);
+
+        return view('admin.ubicaciones.edit', ['ubicacion' => $ubicacion]);
     }
 
     /**
@@ -65,7 +67,15 @@ class UbicacionController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $datos = $request->validate([
+            'nombre' => 'required|max:255',
+            'direccion' => 'required|max:255',
+            'ciudad' => 'required|max:255',
+        ]);
+
+        Ubicacion::findOrFail($id)->update($datos);
+
+        return redirect()->route('ubicaciones.index')->with('status', 'Ubicación actualizada.');
     }
 
     /**
@@ -73,6 +83,14 @@ class UbicacionController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $ubicacion = Ubicacion::findOrFail($id);
+
+        if ($ubicacion->espacios()->exists()) {
+            return redirect()->route('ubicaciones.index')->with('status', 'No puedes eliminar una ubicación que tiene espacios.');
+        }
+
+        $ubicacion->delete();
+
+        return redirect()->route('ubicaciones.index')->with('status', 'Ubicación eliminada.');
     }
 }

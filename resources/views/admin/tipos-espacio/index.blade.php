@@ -18,16 +18,27 @@
             <thead class="bg-soft">
                 <tr>
                     <th class="p-3">Nombre</th>
+                    <th class="p-3">Acciones</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($tipos as $tipo)
                     <tr class="border-t border-line">
                         <td class="p-3 font-semibold">{{ $tipo->nombre }}</td>
+                        <td class="p-3">
+                            <div class="flex items-center gap-2">
+                                <a href="{{ route('tipos-espacio.edit', $tipo) }}" class="chip">Editar</a>
+                                <form action="{{ route('tipos-espacio.destroy', $tipo) }}" method="POST" onsubmit="return confirm('¿Eliminar este tipo de espacio?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="chip text-rausch">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td class="p-10 text-center text-mute">
+                        <td colspan="2" class="p-10 text-center text-mute">
                             Todavía no hay tipos de espacio. Crea el primero.
                         </td>
                     </tr>

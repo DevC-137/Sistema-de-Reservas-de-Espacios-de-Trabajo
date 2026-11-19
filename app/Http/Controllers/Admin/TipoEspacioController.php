@@ -53,7 +53,9 @@ class TipoEspacioController extends Controller
      */
     public function edit(string $id)
     {
-        return view('admin.tipos-espacio.edit');
+        $tipo = TipoEspacio::findOrFail($id);
+
+        return view('admin.tipos-espacio.edit', ['tipo' => $tipo]);
     }
 
     /**
@@ -61,7 +63,13 @@ class TipoEspacioController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $datos = $request->validate([
+            'nombre' => 'required|max:255',
+        ]);
+
+        TipoEspacio::findOrFail($id)->update($datos);
+
+        return redirect()->route('tipos-espacio.index')->with('status', 'Tipo de espacio actualizado.');
     }
 
     /**
@@ -69,6 +77,14 @@ class TipoEspacioController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $tipo = TipoEspacio::findOrFail($id);
+
+        if ($tipo->espacios()->exists()) {
+            return redirect()->route('tipos-espacio.index')->with('status', 'No puedes eliminar un tipo que tiene espacios.');
+        }
+
+        $tipo->delete();
+
+        return redirect()->route('tipos-espacio.index')->with('status', 'Tipo de espacio eliminado.');
     }
 }
