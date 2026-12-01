@@ -21,6 +21,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('reservas', [ReservaController::class, 'index'])->name('reservas.index');
     Route::get('reservas/crear/{espacio}', [ReservaController::class, 'create'])->name('reservas.create');
     Route::post('reservas/crear/{espacio}', [ReservaController::class, 'store'])->name('reservas.store');
+    Route::get('reservas/{reserva}/resumen', [ReservaController::class, 'resumen'])->name('reservas.resumen');
+    Route::post('reservas/{reserva}/pagar', [ReservaController::class, 'pagar'])->name('reservas.pagar');
+    Route::post('reservas/{reserva}/cancelar', [ReservaController::class, 'cancelar'])->name('reservas.cancelar');
     Route::get('pagos', [PagoController::class, 'index'])->name('pagos.index');
 });
 

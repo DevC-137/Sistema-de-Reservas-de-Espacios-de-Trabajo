@@ -23,7 +23,7 @@
 
             <div>
                 <label for="fecha" class="text-sm font-semibold">Fecha</label>
-                <input type="date" id="fecha" name="fecha" value="{{ old('fecha') }}" min="{{ today()->toDateString() }}" class="fld mt-1">
+                <input type="date" id="fecha" name="fecha" value="{{ old('fecha', $fecha) }}" min="{{ today()->toDateString() }}" class="fld mt-1">
             </div>
 
             <label class="flex cursor-pointer items-center justify-between gap-4 rounded-lg border border-line p-4">

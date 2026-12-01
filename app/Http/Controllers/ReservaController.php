@@ -3,16 +3,30 @@
 namespace App\Http\Controllers;
 
 use App\Models\Espacio;
+use App\Models\Reserva;
 use Illuminate\Http\Request;
 
 class ReservaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('reservas.index');
+        $reservas = $request->user()->reservas()
+            ->with('espacio')
+            ->orderByDesc('inicio')
+            ->get();
+
+        return view('reservas.index', [
+            'reservas' => $reservas,
+            'estados' => [
+                'pendiente' => ['clase' => 'b-wait', 'texto' => 'Pendiente'],
+                'pagada' => ['clase' => 'b-ok', 'texto' => 'Pagada'],
+                'cancelada' => ['clase' => 'b-off', 'texto' => 'Cancelada'],
+            ],
+            'gradientes' => ['ph1', 'ph2', 'ph3', 'ph4'],
+        ]);
     }
 
-    public function create(Espacio $espacio)
+    public function create(Request $request, Espacio $espacio)
     {
         $horario = $espacio->horarios()->first();
 
@@ -20,6 +34,7 @@ class ReservaController extends Controller
             'espacio' => $espacio,
             'apertura' => (int) $horario->hora_apertura,
             'cierre' => (int) $horario->hora_cierre,
+            'fecha' => $request->input('fecha', date('Y-m-d')),
         ]);
     }
 
@@ -43,13 +58,59 @@ class ReservaController extends Controller
 
         $horas = (int) $datos['fin'] - (int) $datos['inicio'];
 
-        $espacio->reservas()->create([
+        $reserva = $espacio->reservas()->create([
             'inicio' => $datos['fecha'].' '.$datos['inicio'],
             'fin' => $datos['fecha'].' '.$datos['fin'],
             'total' => $todoElDia ? $espacio->precio_dia : $horas * $espacio->precio_hora,
             'user_id' => $request->user()->id,
         ]);
 
-        return redirect()->route('reservas.index');
+        return redirect()->route('reservas.resumen', $reserva);
+    }
+
+    public function resumen(Reserva $reserva)
+    {
+        abort_unless($reserva->user_id === auth()->id(), 403);
+
+        return view('reservas.resumen', [
+            'reserva' => $reserva,
+            'horas' => (int) ((strtotime($reserva->fin) - strtotime($reserva->inicio)) / 3600),
+        ]);
+    }
+
+    public function pagar(Request $request, Reserva $reserva)
+    {
+        abort_unless($reserva->user_id === auth()->id(), 403);
+
+        if ($reserva->estado === 'pagada') {
+            return redirect()->route('reservas.resumen', $reserva);
+        }
+
+        $datos = $request->validate([
+            'metodo' => 'required|in:tarjeta,billetera',
+        ]);
+
+        $reserva->pagos()->create([
+            'monto' => $reserva->total,
+            'metodo' => $datos['metodo'],
+            'estado' => 'aprobado',
+            'referencia' => 'PAGO-'.$reserva->id,
+        ]);
+
+        $reserva->update(['estado' => 'pagada']);
+
+        return redirect()->route('reservas.resumen', $reserva)
+            ->with('status', 'Pago registrado con '.ucfirst($datos['metodo']).'.');
+    }
+
+    public function cancelar(Reserva $reserva)
+    {
+        abort_unless($reserva->user_id === auth()->id(), 403);
+
+        if (in_array($reserva->estado, ['pendiente', 'pagada'], true)) {
+            $reserva->update(['estado' => 'cancelada']);
+        }
+
+        return redirect()->route('reservas.index')->with('status', 'Reserva cancelada.');
     }
 }
