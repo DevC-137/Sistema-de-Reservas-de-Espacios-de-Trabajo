@@ -34,4 +34,5 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('horarios', [HorarioController::class, 'index'])->name('horarios.index');
     Route::get('admin/reservas', [AdminReservaController::class, 'index'])->name('admin.reservas.index');
+    Route::post('pagos/{pago}/aprobar', [PagoController::class, 'aprobar'])->name('pagos.aprobar');
 });

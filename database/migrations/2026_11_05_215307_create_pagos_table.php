@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('estado')->default('pendiente');
             $table->string('referencia')->nullable();
             $table->foreignId('reserva_id')->constrained('reservas')->cascadeOnDelete();
+            $table->timestamps();
         });
     }
 

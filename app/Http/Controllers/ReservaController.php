@@ -82,25 +82,27 @@ class ReservaController extends Controller
     {
         abort_unless($reserva->user_id === auth()->id(), 403);
 
-        if ($reserva->estado === 'pagada') {
+        if ($reserva->pagos()->exists()) {
             return redirect()->route('reservas.resumen', $reserva);
         }
 
         $datos = $request->validate([
             'metodo' => 'required|in:tarjeta,billetera',
+            'numero_tarjeta' => 'required_if:metodo,tarjeta',
+        ], [
+            'metodo.required' => 'Elige un método de pago.',
+            'numero_tarjeta.required_if' => 'Ingresa el número de tarjeta.',
         ]);
 
         $reserva->pagos()->create([
             'monto' => $reserva->total,
             'metodo' => $datos['metodo'],
-            'estado' => 'aprobado',
+            'estado' => 'pendiente',
             'referencia' => 'PAGO-'.$reserva->id,
         ]);
 
-        $reserva->update(['estado' => 'pagada']);
-
         return redirect()->route('reservas.resumen', $reserva)
-            ->with('status', 'Pago registrado con '.ucfirst($datos['metodo']).'.');
+            ->with('status', 'Pago registrado con '.ucfirst($datos['metodo']).'. La reserva sigue pendiente de confirmación.');
     }
 
     public function cancelar(Reserva $reserva)

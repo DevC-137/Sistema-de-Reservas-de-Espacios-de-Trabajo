@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pago extends Model
 {
-    public $timestamps = false;
-
     protected $fillable = [
         'monto',
         'metodo',

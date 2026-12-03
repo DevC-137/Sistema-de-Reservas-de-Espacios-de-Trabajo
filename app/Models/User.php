@@ -70,4 +70,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Reserva::class);
     }
+
+    public function pagos()
+    {
+        return $this->hasManyThrough(Pago::class, Reserva::class);
+    }
 }

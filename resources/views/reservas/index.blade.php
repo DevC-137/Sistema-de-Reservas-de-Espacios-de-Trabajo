@@ -5,7 +5,6 @@
 @section('content')
     <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
         <h1 class="text-2xl font-semibold md:text-3xl">Mis reservas</h1>
-        <a href="{{ route('catalogo.index') }}" class="btn-main px-5 py-3 text-sm">+ Nueva reserva</a>
     </div>
 
     @if (session('status'))
@@ -41,10 +40,6 @@
                     </div>
 
                     <div class="flex gap-2 sm:flex-col sm:justify-center">
-                        @if ($reserva->estado === 'pendiente')
-                            <a href="{{ route('reservas.resumen', $reserva) }}" class="btn-main px-5 py-2 text-center text-sm">Pagar</a>
-                        @endif
-
                         @if (in_array($reserva->estado, ['pendiente', 'pagada'], true))
                             <form method="POST" action="{{ route('reservas.cancelar', $reserva) }}">
                                 @csrf
