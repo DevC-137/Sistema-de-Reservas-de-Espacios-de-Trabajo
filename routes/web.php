@@ -6,11 +6,12 @@ use App\Http\Controllers\Admin\ReservaController as AdminReservaController;
 use App\Http\Controllers\Admin\TipoEspacioController;
 use App\Http\Controllers\Admin\UbicacionController;
 use App\Http\Controllers\CatalogoController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PagoController;
 use App\Http\Controllers\ReservaController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
 Route::get('catalogo/buscar', [CatalogoController::class, 'buscar'])->name('catalogo.buscar');
 Route::get('catalogo/{espacio}', [CatalogoController::class, 'show'])->name('catalogo.show');
